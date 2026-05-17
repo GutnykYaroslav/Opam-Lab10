@@ -56,4 +56,34 @@ namespace Opam_Lab10
             }
         }
 
+        private void CountControls()
+        {
+            int buttonCount = 0;
+            int textBoxCount = 0;
+            int labelCount = 0;
 
+            foreach (Control c in this.Controls)
+            {
+                if (c is Button)
+                {
+                    buttonCount++;
+                }
+                else if (c is TextBox)
+                {
+                    textBoxCount++;
+                }
+                else if (c is Label)
+                {
+                    labelCount++;
+                }
+            }
+
+            string info = $"Всього елементів: {this.Controls.Count}\n\n" +
+                          $"Кнопок (Button): {buttonCount}\n" +
+                          $"Текстових полів (TextBox): {textBoxCount}\n" +
+                          $"Написів (Label): {labelCount}";
+
+            MessageBox.Show(info, "Інформація про типи елементів");
+        }
+    }
+}
